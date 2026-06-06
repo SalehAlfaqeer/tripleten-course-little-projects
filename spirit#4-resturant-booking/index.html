@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quick Bytes Cafe</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.cdnfonts.com/css/cabinet-grotesk"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="page">
+    <main>
+      <section class="reservation page__section">
+        <img
+          src="./images/shiny-lid.png"
+          alt="Shiny restaurant lid illustration"
+          class="reservation__image"
+        />
+        <h2 class="reservation__title">Reservations <br />are Recommended</h2>
+        <button type="button" class="reservation__button">Book a table</button>
+      </section>
+    </main>
+    <div class="modal" id="reservation-modal">
+      <div class="modal__content">
+        <button
+          aria-label="close modal"
+          type="button"
+          class="modal__close-btn"
+        ></button>
+        <h2 class="modal__title">Book a table</h2>
+        <form class="form">
+          <label for="name" class="form__label">
+            Name
+            <input
+              id="name"
+              type="text"
+              class="form__input"
+              name="name"
+              placeholder="Name"
+              minlength="2"
+              maxlength="80"
+              required
+            />
+          </label>
+          <label for="number" class="form__label">
+            Number of People
+            <input
+              id="number"
+              type="number"
+              class="form__input"
+              name="number"
+              placeholder="1-8"
+              min="1"
+              max="8"
+              required
+            />
+          </label>
+          <label for="datetime" class="form__label">
+            Date & Time
+            <input
+              id="datetime"
+              type="datetime-local"
+              class="form__input"
+              name="datetime"
+              min="2026-03-01T00:00"
+              max="2030-03-01T00:00"
+              required
+            />
+          </label>
+          <label for="email" class="form__label">
+            Your Email
+            <input
+              id="email"
+              type="email"
+              class="form__input"
+              name="email"
+              placeholder="email@email.com"
+              required
+            />
+          </label>
+          <label class="form__label" for="seating-preference">
+            Seating Preference
+            <select
+              class="form__input"
+              id="seating-preference"
+              name="seating-preference"
+            >
+              <option value="indoors">Indoors</option>
+              <option value="outdoors">Outdoors</option>
+            </select>
+          </label>
+          <label for="special-requests" class="form__label">
+            Special requests
+            <textarea
+              class="form__input"
+              name="special-requests"
+              id="special-requests"
+            ></textarea>
+          </label>
+          <button type="submit" class="form__submit-btn">Book a Table</button>
+        </form>
+      </div>
+    </div>
+    <div class="modal modal_type_confirmation" id="confirmation-modal">
+      <div class="modal__content modal__content_type_confirmation">
+        <button class="modal__close-btn"></button>
+        <p class="modal__text">
+          Hi, {name}! Your reservation for {count} has been made for {datetime}.
+          A confirmation email has been sent to {email}.
+        </p>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
